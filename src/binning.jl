@@ -84,9 +84,9 @@ function bin_time_natural(data::DataFrame;
         time_variable = "date")
     x = deepcopy(data)
 
-    x.timebin = x[!, time_variable] .- minimum(x[!, time_variable])
+    x.timebin = convert.(Int, x[!, time_variable] .- minimum(x[!, time_variable]) .+ 1)
 
-    BinnedData(x, 1, minimum(x[!, time_variable]):1:maximum(x[!, time_variable]))
+    BinnedData(x, maximum(x.timebin), minimum(x[!, time_variable]):1:maximum(x[!, time_variable]))
 end
 
 

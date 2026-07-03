@@ -41,6 +41,7 @@ include("surrogates.jl")
 include("utils.jl")
 include("distributions.jl")
 include("convolutions.jl")
+include("smoothing.jl")
 
 # exports (structs)
 export AbstractInvariantLinearGaussianSSM
@@ -84,6 +85,7 @@ export get_parameters
 export get_smoothed_states
 export get_smoothed_variances
 export kalman_recursion
+export kernel_gaussian
 export logistic
 export logit
 export loglikelihood
@@ -94,6 +96,7 @@ export impute_last!
 export mapply
 export momentmatch
 export mutual_information
+export nadaraya_watson
 export numeric_to_mean
 export n_free_parameters
 export pdf

@@ -97,6 +97,13 @@ end
              y::Vector{Float64})
 
 Update a Kalman recursion with one data point `y`.
+
+See Durbin & Koopman (2012), equation (4.24).
+
+## Reference
+
+Durbin, J. & Koopman, S. J. (2012) Time series analysis by state
+space methods. 2nd edition. Oxford: Oxford University Press.
 """
 function forward!(kr::KalmanRecursion, y::Vector{Float64})
     kr.t += 1
@@ -118,6 +125,13 @@ end
             y::Vector{Vector{Float64}})
 
 Kalman filter.
+
+See Durbin & Koopman (2012), equation (4.24).
+
+## Reference
+
+Durbin, J. & Koopman, S. J. (2012) Time series analysis by state
+space methods. 2nd edition. Oxford: Oxford University Press.
 """
 function filter!(kr::KalmanRecursion, y::Vector{Vector{Float64}})
     [forward!(kr, z) for z in y]
@@ -129,6 +143,13 @@ end
             y::Vector{Vector{Float64}})
 
 Kalman smoother.
+
+See Durbin & Koopman (2012), equation (4.44).
+
+## Reference
+
+Durbin, J. & Koopman, S. J. (2012) Time series analysis by state
+space methods. 2nd edition. Oxford: Oxford University Press.
 """
 function smooth!(kr::KalmanRecursion, y::Vector{Vector{Float64}})
     # Kalman filtering (forward pass)

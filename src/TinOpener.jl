@@ -58,6 +58,7 @@ export SSMFit
 export KalmanRecursion
 export AbstractLinearGaussianSSM
 export SSM
+export InvariantSSM
 export AbstractSSM
 export BiBeta
 export AbstractModelFit

@@ -155,6 +155,20 @@ mutable struct SSM <: AbstractLinearGaussianSSM
 end
 
 
+mutable struct InvariantSSM <: AbstractInvariantLinearGaussianSSM
+    modeltype::String
+    id::String
+    parnames::Vector{String}
+    Z::Matrix{Float64}
+    T::Matrix{Float64}
+    R::Matrix{Float64}
+    H::Matrix{Float64}
+    Q::Matrix{Float64}
+    a0::Vector{Float64}
+    P0::Matrix{Float64}
+end
+
+
 """
     SLSSM(σ2z::Float64,
           σ2s::Float64,

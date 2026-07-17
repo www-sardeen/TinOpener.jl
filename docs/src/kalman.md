@@ -5,6 +5,7 @@
 
 ```@docs
 forward!
+TinOpener.filter!
 get_filtered_states
 get_filtered_variances
 get_smoothed_states
@@ -19,6 +20,7 @@ smooth!
 
 ```@docs
 InvariantKalmanRecursion
+KalmanRecursion
 ```
 
 

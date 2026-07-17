@@ -1,11 +1,15 @@
 """
     AbstractModelFit
+
+FIXME.
 """
 abstract type AbstractModelFit end
 
 
 """
     ModelParameters
+
+FIXME.
 """
 mutable struct ModelParameters
     parameters::DataStructures.OrderedDict

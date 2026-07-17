@@ -4,6 +4,10 @@
 ## Methods
 
 ```@docs
+fit_SSM
+lrtest
+n_free_parameters
+prepare_model
 simulate
 ```
 
@@ -11,6 +15,9 @@ simulate
 ## Types and constructors
 
 ```@docs
+ModelParameters
+SSM
+SSMFit
 ```
 
 
@@ -19,5 +26,5 @@ simulate
 ```@docs
 AbstractInvariantLinearGaussianSSM
 AbstractLinearGaussianSSM
-KalmanRecursion
+AbstractModelFit
 ```

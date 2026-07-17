@@ -150,6 +150,11 @@ function conditional_entropy(M; b = 2)
 end
 
 
+"""
+    mutual_information(M; b = 2)
+
+FIXME.
+"""
 function mutual_information(M; b = 2)
     N = sum(M)
 

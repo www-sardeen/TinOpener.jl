@@ -29,7 +29,9 @@ K(s) = \\frac{1}{T} e^{-s/T}.
 
 # Reference
 
-Cushing FIXME
+Cushing, J. M. (1977) Integrodifferential equations and delay models
+in population dynamics (Lecture Notes in Biomathematics, vol. 20).
+Berlin: Springer.
 """
 weak_kernel(s::Float64; T = 1.0) = (1/T) * exp(-s/T)
 weak_kernel(s::Int64; T = 1.0) = (1/T) * exp(-s/T)
@@ -48,7 +50,9 @@ This has maximum at ``s = T``.
 
 # Reference
 
-Cushing FIXME
+Cushing, J. M. (1977) Integrodifferential equations and delay models
+in population dynamics (Lecture Notes in Biomathematics, vol. 20).
+Berlin: Springer.
 """
 strong_kernel(s::Float64; T = 1.0) = (s/T^2) * exp(-s/T)
 strong_kernel(s::Int64; T = 1.0) = (s/T^2) * exp(-s/T)

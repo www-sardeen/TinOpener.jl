@@ -61,6 +61,11 @@ function binary_to_proportion(x::AbstractBinnedData, variable, ref_level;
 end
 
 
+"""
+    numeric_to_mean(x::AbstractBinnedData, variable; boot = false)
+
+FIXME.
+"""
 function numeric_to_mean(x::AbstractBinnedData, variable;
         boot = false)
     data = copy(x.data)

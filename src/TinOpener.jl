@@ -51,8 +51,6 @@ export BinnedData
 export SqueezedData
 export BinnedTimeSeries
 export InvariantKalmanRecursion
-export MomentumCoupledSLSSM
-export SLSSM
 export SSMFit
 #export TEPermutationTestResult
 export KalmanRecursion
@@ -67,7 +65,7 @@ export ModelParameters
 # exports (functions)
 export aic
 export aicc
-#export appell_F1
+export appell_F1
 export bin_time
 export bin_time_natural
 export bootstrap
@@ -76,10 +74,10 @@ export bzc_kernel
 export conditional_entropy
 export convolve
 export expand_missing
-export filter!
 export fit_SSM
 export fit_restricted_SLSSM
 export forward!
+export filter!
 export get_filtered_states
 export get_filtered_variances
 export get_parameters

@@ -22,6 +22,11 @@ end
 arg(x, y) = findfirst(==(x), y)
 
 
+"""
+    SqueezedData
+
+FIXME.
+"""
 mutable struct SqueezedData <: AbstractBinnedData
     data::DataFrame
     bin_resolution::Int
@@ -30,6 +35,11 @@ mutable struct SqueezedData <: AbstractBinnedData
 end
 
 
+"""
+    squeeze_time(data::DataFrame; time_variable = "date")
+
+FIXME.
+"""
 function squeeze_time(data::DataFrame; time_variable = "date")
     # times at which data have been "sampled"
     sampling_times = @pipe sort(unique(data[!, time_variable])) |> convert.(Float64, _)
@@ -80,6 +90,11 @@ function bin_time(data::DataFrame; time_variable = "date", bin_resolution = 10)
 end
 
 
+"""
+    bin_time_natural(data::DataFrame; time_variable = "date")
+
+FIXME.
+"""
 function bin_time_natural(data::DataFrame;
         time_variable = "date")
     x = deepcopy(data)
@@ -90,6 +105,13 @@ function bin_time_natural(data::DataFrame;
 end
 
 
+"""
+    bin_time(data::DataFrame, bin_length::Int;
+             bin_offset = 0,
+             time_variable = "date")
+
+FIXME.
+"""
 function bin_time(data::DataFrame,
         bin_length::Int;
         bin_offset = 0,
@@ -126,6 +148,13 @@ function bin_time(data::DataFrame,
 end
 
 
+"""
+    bin_time(data::DataFrame, bin_length::Float64;
+             bin_offset = 0.0,
+             time_variable = "date")
+
+FIXME.
+"""
 function bin_time(data::DataFrame,
         bin_length::Float64;
         bin_offset = 0.0,

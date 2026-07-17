@@ -27,8 +27,8 @@ and ``B(\\alpha)`` the generalized beta function
 ## Reference
 
 Olkin, I. & Trikalinos, T. A. (2015) Constructions for a bivariate
-beta distributions. *Statistics and Probability Letters*, 96, 54--60.
-http://dx.doi.org/10.1016/j.spl.2014.09.013.
+beta distribution. *Statistics and Probability Letters*, 96, 54--60.
+<http://dx.doi.org/10.1016/j.spl.2014.09.013>.
 """ 
 mutable struct BiBeta
     α11::Float64
@@ -66,6 +66,9 @@ liB(d::BiBeta) = lg(d.α11 + d.α10 + d.α01 + d.α00) - lg(d.α11) - lg(d.α10)
 
 Logarithmic density of the bivariate beta distribution `d`,
 evaluated at point `x`.
+
+By default, the integral in the density is solved numerically using
+[`HCubatureJL`](@extref Integrals.HCubatureJL) (keyword argument `solver`).
 """
 function logpdf(d::BiBeta, x::Vector{Float64};
         solver = Integrals.HCubatureJL(),
@@ -97,7 +100,8 @@ end
 
 Density of the bivariate beta distribution `d`, evaluated at point `x`.
 
-The integral in the density is solved numerically using FIXME.
+By default, the integral in the density is solved numerically using
+[`HCubatureJL`](@extref Integrals.HCubatureJL) (keyword argument `solver`).
 """
 pdf(d::BiBeta, x::Vector{Float64};
     solver = Integrals.HCubatureJL(),
@@ -144,8 +148,8 @@ The Nelder--Mead algorithm is used.
 # Reference
 
 Olkin, I. & Trikalinos, T. A. (2015) Constructions for a bivariate
-beta distributions. *Statistics and Probability Letters*, 96, 54--60.
-http://dx.doi.org/10.1016/j.spl.2014.09.013.
+beta distribution. *Statistics and Probability Letters*, 96, 54--60.
+<http://dx.doi.org/10.1016/j.spl.2014.09.013>.
 """
 function momentmatch(μ1, μ2, var1, var2, ρ; tol = 1e-15)
     mu = μ1

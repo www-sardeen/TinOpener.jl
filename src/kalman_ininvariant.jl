@@ -2,7 +2,7 @@
     KalmanRecursion <: AbstractKalmanRecursion
 
 A struct to hold the matrices and vectors required for Kalman filtering 
-and smoothing in the case the model matrices are time-invariant.
+and smoothing.
 
 ## Fields
 

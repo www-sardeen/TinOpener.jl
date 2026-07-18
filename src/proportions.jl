@@ -16,8 +16,8 @@ end
 
 
 """
-    binary_to_proportion(x::BinnedData, variable, ref_level;
-                         shuffle = false, α = 0)
+    binary_to_proportion(x::AbstractBinnedData, variable, ref_level;
+                         boot = false, α = 0)
 
 Transforms a binary categorical variable into its proportion, 
 calculated per time bin.
@@ -28,7 +28,7 @@ a one, otherwise we replace it with a zero. The proportion of `ref_level`
 per time bin is then calculated as the mean over this vector of ones and
 zeroes.
 
-If `shuffle` is `true`, a bootstrap (random sample with replacement) is
+If `boot` is `true`, a bootstrap (random sample with replacement) is
 taken per each time bin.
 
 The keyword argument `α` can be used to perform additive smoothing. For
@@ -39,14 +39,14 @@ instance, setting `α = 1` gives add-one (Laplace) smoothing.
 The output is a [`BinnedTimeSeries`](@ref).
 """
 function binary_to_proportion(x::AbstractBinnedData, variable, ref_level;
-        shuffle = false, α = 0)
+        boot = false, α = 0)
     data = copy(x.data)
 
     # make response variable numeric
     data.resp = ifelse.(data[!, variable] .== ref_level, 1, 0)
 
     # obtain means per dates
-    if shuffle
+    if boot
         data = @pipe groupby(data, :timebin) |> combine(_, bootstrap)
     end
 
@@ -64,7 +64,13 @@ end
 """
     numeric_to_mean(x::AbstractBinnedData, variable; boot = false)
 
-FIXME.
+Take the mean of `variable` per time bin. If `boot` is `true`, a bootstrap
+(random sample with replacement) is taken per each time bin before
+calculating the mean.
+
+## Value
+
+A [`BinnedTimeSeries`](@ref).
 """
 function numeric_to_mean(x::AbstractBinnedData, variable;
         boot = false)
@@ -84,7 +90,7 @@ end
     expand_missing(x::BinnedTimeSeries)
 
 Expands the data in a [`BinnedTimeSeries`](@ref) so that time bins with no data
-are explicitly flagged as having `missing` proportions.
+are explicitly flagged as having `missing` values.
 """
 function expand_missing(x::BinnedTimeSeries)
     @pipe leftjoin(DataFrame(timebin = 1:length(x.midpoints)), x.data; on = :timebin) |> sort(_, :timebin) |> BinnedTimeSeries(_, x.bin_resolution, x.midpoints)

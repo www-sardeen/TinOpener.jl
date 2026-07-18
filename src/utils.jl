@@ -2,7 +2,9 @@
     logistic(x::Float64)
 
 Return the logistic transformation of `x`,
-``f(x) = \\frac{1}{1 + \\exp (-x)}``
+```math
+f(x) = \\frac{1}{1 + \\exp (-x)}
+```
 """
 logistic(x::Float64) = 1 / (1 + exp(-x))
 
@@ -13,7 +15,9 @@ logistic(x::Missing) = missing
     logit(x::Float64)
 
 Return the logit transform of `x`,
-``f(x) = \\log\\left(\\frac{x}{1 - x}\\right)``
+```math
+f(x) = \\log\\left(\\frac{x}{1 - x}\\right)
+```
 """
 logit(x::Float64) = log(x / (1 - x))
 
@@ -24,7 +28,7 @@ logit(x::Missing) = missing
     aic(k::Int, logL:Float64)
 
 Akaike information criterion for model with log-likelihood `logL` and number
-of model parameters `k`, i.e. ``\\textnormal{AIC} = 2k - \\log L``
+of model parameters `k`, i.e. ``\\textnormal{AIC} = 2k - 2\\log L``
 where ``L`` is the likelihood.
 """
 aic(k::Int, logL::Float64) = 2*k - 2*logL
@@ -34,10 +38,24 @@ aic(k::Int, logL::Float64) = 2*k - 2*logL
     aicc(k::Int, logL::Float64, n::Int)
 
 Small-sample corrected Akaike information criterion for model with log-likelihood `logL`, number
-of model parameters `k` and sample size `n`, i.e. ``\\textnormal{AICc} = 2k - \\log L + \\frac{2k^2 + 2k}{n - k - 1}``
+of model parameters `k` and sample size `n`, i.e. 
+```math
+\\textnormal{AICc} = 2k - 2\\log L + \\frac{2k^2 + 2k}{n - k - 1}
+```
 where ``L`` is the likelihood.
 """
 aicc(k::Int, logL::Float64, n::Int) = 2*k - 2*logL + (2*k^2 + 2*k)/(n - k - 1)
+
+
+"""
+    bic(k::Int, logL:Float64, n::Int)
+
+Bayesian information criterion for model with log-likelihood `logL`, number
+of model parameters `k` and number of data points `n`,
+i.e. ``\\textnormal{BIC} = k \\log(n) - 2 \\log L``
+where ``L`` is the likelihood.
+"""
+bic(k::Int, logL::Float64, n::Int) = k*log(n) - 2*logL
 
 
 """
@@ -83,7 +101,7 @@ function exits with an error.
 
 The infinite series is computed up to a tolerance of `tol`, with
 a default value of `1e-3`. In other words, the computation is
-terminated once two consecutive members of the series are with
+terminated once two consecutive members of the series are within
 `tol` of each other.
 """
 function appell_F1(a::Float64,
@@ -136,10 +154,10 @@ end
 """
     conditional_entropy(M; b = 2)
 
-Computes the conditional entropy for a matrix or matrix-like object
+Compute the conditional entropy for a matrix or matrix-like object
 `M`, taking the rows as the conditioning and the columns as the
 conditioned variable. Base of the logarithm (determining the unit)
-is given by `b`; the default is `b = 2` i.s. bits.
+is given by `b`; the default is `b = 2` i.e. bits.
 """
 function conditional_entropy(M; b = 2)
     N = sum(M)
@@ -153,7 +171,9 @@ end
 """
     mutual_information(M; b = 2)
 
-FIXME.
+Compute the mutual information for a matrix or matrix-like object
+`M`. Base of the logarithm (determining the unit)
+is given by `b`; the default is `b = 2` i.e. bits.
 """
 function mutual_information(M; b = 2)
     N = sum(M)

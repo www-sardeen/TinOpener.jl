@@ -41,7 +41,7 @@ end
 """
     get_parameters(d::BiBeta)
 
-Return the parameters of a `BiBeta` distribution as a vector.
+Return the parameters of a [`BiBeta`](@ref) distribution as a vector.
 """
 get_parameters(d::BiBeta) = [d.α11, d.α10, d.α01, d.α00]
 
@@ -117,7 +117,7 @@ pdf(d::BiBeta, x::Vector{Float64};
 """
     momentmatch(μ1, μ2, var1, var2, ρ; tol = 1e-15)
 
-Find a bivariate beta distribution (`BiBeta`), i.e. its parameters, by
+Find a bivariate beta distribution ([`BiBeta`](@ref)), i.e. its parameters, by
 moment-matching.
 
 # Positional arguments

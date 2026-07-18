@@ -1,10 +1,10 @@
-# State-space models
+# State space models
 
 
 ## Methods
 
 ```@docs
-fit_SSM
+fit_kalman
 lrtest
 n_free_parameters
 prepare_model
@@ -16,8 +16,9 @@ simulate
 
 ```@docs
 ModelParameters
-SSM
-SSMFit
+LinearGaussianSSM
+InvariantLinearGaussianSSM
+KalmanFit
 ```
 
 

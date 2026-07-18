@@ -3,10 +3,13 @@
 ```@docs
 aic
 aicc
+bic
 appell_F1
-impute_last!(x)
+bootstrap
+impute_last!
 logistic
 logit
+shuffle
 ```
 
 

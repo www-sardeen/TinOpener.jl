@@ -1,3 +1,6 @@
+"""
+    AbstractBinnedData
+"""
 abstract type AbstractBinnedData end
 
 
@@ -25,7 +28,12 @@ arg(x, y) = findfirst(==(x), y)
 """
     SqueezedData
 
-FIXME.
+A data structure containing a time-squeezed dataframe. Fields:
+
+- `data`: the dataframe
+- `bin_resolution`: number of bins
+- `midpoints`: midpoints of the time bins on the original time scale
+- `sampling_intervals`: length of interval between current and previous time point (time delta)
 """
 mutable struct SqueezedData <: AbstractBinnedData
     data::DataFrame
@@ -38,7 +46,11 @@ end
 """
     squeeze_time(data::DataFrame; time_variable = "date")
 
-FIXME.
+"Squeeze" the time variable in a `DataFrame`, meaning, set the time bin
+of the smallest value of `time_variable` to `1`, the next smallest
+to `2`, and so on.
+
+The output is a [`SqueezedData`](@ref) object.
 """
 function squeeze_time(data::DataFrame; time_variable = "date")
     # times at which data have been "sampled"
@@ -57,7 +69,9 @@ end
 
 
 """
-    bin_time(data::DataFrame; time_variable = "date", bin_resolution = 10)
+    bin_time(data::DataFrame; 
+             time_variable = "date", 
+             bin_resolution = 10)
 
 Bin the time variable in a `DataFrame` into `bin_resolution` equally
 spaced bins.
@@ -91,26 +105,13 @@ end
 
 
 """
-    bin_time_natural(data::DataFrame; time_variable = "date")
-
-FIXME.
-"""
-function bin_time_natural(data::DataFrame;
-        time_variable = "date")
-    x = deepcopy(data)
-
-    x.timebin = convert.(Int, x[!, time_variable] .- minimum(x[!, time_variable]) .+ 1)
-
-    BinnedData(x, maximum(x.timebin), minimum(x[!, time_variable]):1:maximum(x[!, time_variable]))
-end
-
-
-"""
     bin_time(data::DataFrame, bin_length::Int;
              bin_offset = 0,
              time_variable = "date")
 
-FIXME.
+Bin the time variable in a `DataFrame` into bins of (integer-valued) length
+`bin_length` each. The left endpoint of the first bin occurs at
+`minimum(time_variable) - bin_offset`.
 """
 function bin_time(data::DataFrame,
         bin_length::Int;
@@ -153,7 +154,9 @@ end
              bin_offset = 0.0,
              time_variable = "date")
 
-FIXME.
+Bin the time variable in a `DataFrame` into bins of (float-valued) length
+`bin_length` each. The left endpoint of the first bin occurs at
+`minimum(time_variable) - bin_offset`.
 """
 function bin_time(data::DataFrame,
         bin_length::Float64;

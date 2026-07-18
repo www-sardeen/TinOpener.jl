@@ -1,7 +1,7 @@
 """
     AbstractModelFit
 
-FIXME.
+Abstract type for a model fit object.
 """
 abstract type AbstractModelFit end
 
@@ -9,7 +9,13 @@ abstract type AbstractModelFit end
 """
     ModelParameters
 
-FIXME.
+A struct to hold model parameters.
+
+## Fields
+
+- `parameters`: an `OrderedDict` (see [DataStructures.jl](https://juliacollections.github.io/DataStructures.jl/stable/)) of model parameters
+- `transformations`: an `OrderedDict` of transformations (functions) to be applied to model parameters whose values are `NaN`
+- `meta`: an `OrderedDict` of meta-values (e.g. hyperparameters)
 """
 mutable struct ModelParameters
     parameters::DataStructures.OrderedDict
@@ -32,10 +38,10 @@ end
 """
     prepare_model(def::ModelParameters, u::Vector{Float64}, fun::Function)
 
-Prepare a model from a `ModelParameters` object, replacing the NaNs
+Prepare a model from a [`ModelParameters`](@ref) object, replacing the `NaN`s
 of free parameters with values in the optimization vector `u`, then
 applying function `fun` to the parameters to return a model that
-`fit_SSM` can use.
+[`fit_kalman`](@ref) can use.
 """
 function prepare_model(def::ModelParameters,
         u::Vector{Float64},
@@ -62,10 +68,10 @@ end
 
 
 """
-    SSMFit
+    KalmanFit
 
 The result of fitting a state space model to data; the output
-of [`fit_SSM`](@ref).
+of [`fit_kalman`](@ref).
 
 ## Fields
 
@@ -80,8 +86,9 @@ of [`fit_SSM`](@ref).
 - `ll`: log-likelihood
 - `aic`: Akaike information criterion
 - `aicc`: Akaike information criterion, small-sample corrected
+- `bic`: Bayesian information criterion
 """
-struct SSMFit <: AbstractModelFit
+struct KalmanFit <: AbstractModelFit
     modeltype::String
     id::String
     mod::AbstractSSM
@@ -93,13 +100,14 @@ struct SSMFit <: AbstractModelFit
     ll::Float64
     aic::Float64
     aicc::Float64
+    bic::Float64
 end
 
 
-# pretty-printing SSMFit
+# pretty-printing KalmanFit
 #
-function Base.show(io::IO, m::MIME"text/plain", x::SSMFit)
-    println("SSM fit")
+function Base.show(io::IO, m::MIME"text/plain", x::KalmanFit)
+    println("SSM (Kalman) fit")
     println("-------")
     println("")
     println("Model type:\t\t$(x.modeltype)")
@@ -109,6 +117,7 @@ function Base.show(io::IO, m::MIME"text/plain", x::SSMFit)
     println("Log-likelihood:\t\t$(x.ll)")
     println("AIC:\t\t\t$(x.aic)")
     println("AICc:\t\t\t$(x.aicc)")
+    println("BIC:\t\t\t$(x.bic)")
     println("")
     println("Maximum likelihood parameter estimates:")
     for i in 1:length(x.parnames)
@@ -117,7 +126,7 @@ function Base.show(io::IO, m::MIME"text/plain", x::SSMFit)
 end
 
 
-# helper function used by fit_SSM
+# helper function used by fit_kalman
 #
 function run_model_return_likelihood(u, p)
     mod, kr = run_model_return_model(u, p)
@@ -125,7 +134,7 @@ function run_model_return_likelihood(u, p)
 end
 
 
-# helper function used by fit_SSM
+# helper function used by fit_kalman
 #
 function run_model_return_model(u, p)
     mod = p.fun(u)
@@ -136,19 +145,24 @@ end
 
 
 """
-    fit_SSM(fun,
-            data::Vector{Vector{Float64}},
-            npar::Int;
-            n_conv = 3,
-            max_tries = 100,
-            verbose = true)
+    fit_kalman(fun,
+               data::Vector{Vector{Float64}},
+               npar::Int;
+               n_conv = 1,
+               max_tries = 10,
+               verbose = true,
+               very_verbose = false,
+               u0 = nothing)
 
-Fit a state space model to data via maximum likelihood estimation,
-using the BFGS algorithm.
+Fit a linear Gaussian state space model to data via maximum 
+likelihood estimation, using the BFGS algorithm.
+
+The optimization is begun from a randomly chosen initial vector unless
+an initial vector is specified as the `u0` keyword argument.
 
 ## Positional arguments
 
-- `fun`:
+- `fun`: a function that maps the parameter vector into a model instantiation
 - `data`: a vector of vectors of floats; these are the observations in the time series. `NaN` values are allowed as representations of missing data points.
 - `npar`: number of model parameters
 
@@ -157,16 +171,18 @@ using the BFGS algorithm.
 - `n_conv`: Optimization is repeated from random initial conditions until `n_conv` optimizations have reached convergence
 - `max_tries`: Maximum number of optimizations to carry out before exiting, regardless of whether `n_conv` optimizations have converged
 - `verbose`: if `true`, prints details to the console as the optimization proceeds
+- `very_verbose`: if `true`, prints even more details to the console as the optimization proceeds
+- `u0`: if not `nothing`, supplies the initial vector from which the optimization is started
 
 ## Value
 
-An [`SSMFit`](@ref) object.
+A [`KalmanFit`](@ref) object.
 """
-function fit_SSM(fun,
+function fit_kalman(fun,
         data::Vector{Vector{Float64}},
         npar::Int;
-        n_conv = 3,
-        max_tries = 100,
+        n_conv = 1,
+        max_tries = 10,
         verbose = true,
         very_verbose = false,
         u0 = nothing)
@@ -227,5 +243,5 @@ function fit_SSM(fun,
 
     N = length(get_smoothed_states(kr))
 
-    SSMFit(mod.modeltype, mod.id, mod, kr, pars, mod.parnames, npar, sol.retcode, loglikelihood(kr), aic(npar, loglikelihood(kr)), aicc(npar, loglikelihood(kr), N))
+    KalmanFit(mod.modeltype, mod.id, mod, kr, pars, mod.parnames, npar, sol.retcode, loglikelihood(kr), aic(npar, loglikelihood(kr)), aicc(npar, loglikelihood(kr), N), bic(npar, loglikelihood(kr), N))
 end

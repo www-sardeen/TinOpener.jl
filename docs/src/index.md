@@ -8,7 +8,7 @@ Its main features at the moment include:
 
 - processing of historical corpora and datasets extracted therefrom
 - time series analysis
-- causality and complexity measures
+- state space models
 
 
 ## Acknowledgement

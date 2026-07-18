@@ -19,21 +19,16 @@ import Integrals
 import Dates
 import Distributions
 import LinearAlgebra
-#import RCall
 import Statistics
 import TimeseriesSurrogates
 import DataStructures
 
 # source files
-#include("structs.jl")
-
 include("binning.jl")
 include("bootstrap.jl")
-#include("entropies.jl")
-#include("imputation.jl")
 include("ssm.jl")
+include("kalman_invariant.jl")
 include("kalman.jl")
-include("kalman_ininvariant.jl")
 include("fitting.jl")
 include("parallel.jl")
 include("proportions.jl")
@@ -51,12 +46,12 @@ export BinnedData
 export SqueezedData
 export BinnedTimeSeries
 export InvariantKalmanRecursion
-export SSMFit
+export KalmanFit
 #export TEPermutationTestResult
 export KalmanRecursion
 export AbstractLinearGaussianSSM
-export SSM
-export InvariantSSM
+export LinearGaussianSSM
+export InvariantLinearGaussianSSM
 export AbstractSSM
 export BiBeta
 export AbstractModelFit
@@ -65,17 +60,16 @@ export ModelParameters
 # exports (functions)
 export aic
 export aicc
+export bic
 export appell_F1
 export bin_time
-export bin_time_natural
 export bootstrap
 export binary_to_proportion
 export bzc_kernel
 export conditional_entropy
 export convolve
 export expand_missing
-export fit_SSM
-export fit_restricted_SLSSM
+export fit_kalman
 export forward!
 export filter!
 export get_filtered_states

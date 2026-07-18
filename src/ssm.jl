@@ -1,26 +1,51 @@
+"""
+    AbstractSSM
+
+Abstract state space model.
+"""
 abstract type AbstractSSM end
 
 
 """
     AbstractInvariantLinearGaussianSSM
 
-Represents a linear Gaussian state space model with time-invariant
+Abstract linear Gaussian state space model with time-invariant
 matrices.
 """
 abstract type AbstractInvariantLinearGaussianSSM <: AbstractSSM end
 
 """
     AbstractLinearGaussianSSM
+
+Abstract linear Gaussian state space model.
 """
 abstract type AbstractLinearGaussianSSM <: AbstractSSM end
 
 
 """
-    SSM
+    LinearGaussianSSM
 
-FIXME.
+A linear Gaussian state space model.
+
+## Fields
+
+- `modeltype`
+- `id`
+- `parnames`
+- `Z`
+- `T`
+- `R`
+- `H`
+- `Q`
+- `a0`
+- `P0`
+
+## Reference
+
+Durbin, J. & Koopman, S. J. (2012) Time series analysis by state space 
+methods. 2nd edition. Oxford: Oxford University Press.
 """
-mutable struct SSM <: AbstractLinearGaussianSSM
+mutable struct LinearGaussianSSM <: AbstractLinearGaussianSSM
     modeltype::String
     id::String
     parnames::Vector{String}
@@ -35,11 +60,29 @@ end
 
 
 """
-    InvariantSSM
+    InvariantLinearGaussianSSM
 
-FIXME.
+A linear Gaussian state space model with time-invariant matrices.
+
+## Fields
+
+- `modeltype`
+- `id`
+- `parnames`
+- `Z`
+- `T`
+- `R`
+- `H`
+- `Q`
+- `a0`
+- `P0`
+
+## Reference
+
+Durbin, J. & Koopman, S. J. (2012) Time series analysis by state space 
+methods. 2nd edition. Oxford: Oxford University Press.
 """
-mutable struct InvariantSSM <: AbstractInvariantLinearGaussianSSM
+mutable struct InvariantLinearGaussianSSM <: AbstractInvariantLinearGaussianSSM
     modeltype::String
     id::String
     parnames::Vector{String}
@@ -58,7 +101,7 @@ end
              iter::Int,
              dist0)
 
-Fimulate an `AbstractInvariantLinearGaussianSSM` for `iter` time steps
+Simulate an [`AbstractInvariantLinearGaussianSSM`](@ref) for `iter` time steps
 from an initial state sampled from distribution `dist0`.
 
 Returns the simulated series of states, along with simulated series

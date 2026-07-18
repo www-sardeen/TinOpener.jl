@@ -1,18 +1,14 @@
-# General time series tools
+# Binning
 
 
 ## Methods
 
 ```@docs
 bin_time
-bin_time_natural
 squeeze_time
 binary_to_proportion
 numeric_to_mean
-bootstrap
 expand_missing
-shuffle
-impute_last!(x::BinnedTimeSeries, column::Symbol)
 ```
 
 
@@ -24,3 +20,9 @@ BinnedTimeSeries
 SqueezedData
 ```
 
+
+## Abstract types
+
+```@docs
+AbstractBinnedData
+```

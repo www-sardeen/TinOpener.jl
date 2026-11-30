@@ -26,7 +26,7 @@ mapply(myfun, (var1 = 1:3, var2 = 1:10, var3 = 10:20))
 function mapply(fun,
                 vars)
     grid = DataFrames.allcombinations(DataFrame; vars...)
-    result = pmap(x -> fun(x), eachrow(grid))
+    result = ProgressMeter.@showprogress pmap(x -> fun(x), eachrow(grid))
     
     return (grid = grid, result = result)
 end

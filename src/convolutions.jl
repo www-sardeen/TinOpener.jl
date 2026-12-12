@@ -1,5 +1,6 @@
 """
-    convolve(x::Vector{Float64}, t::Int, K::Function, S::Int)
+    convolve(x::Vector{Float64}, t::Int, K::Function, S::Int;
+        normalize = false)
 
 Obtain a discrete convolution of vector `x` with convolution kernel `K`
 at time/index `t`, up to `S` times in the past.

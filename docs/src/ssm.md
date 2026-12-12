@@ -5,7 +5,6 @@
 
 ```@docs
 fit_kalman
-lrtest
 n_free_parameters
 prepare_model
 simulate
@@ -25,6 +24,7 @@ KalmanFit
 ## Abstract types
 
 ```@docs
+AbstractSSM
 AbstractInvariantLinearGaussianSSM
 AbstractLinearGaussianSSM
 AbstractModelFit

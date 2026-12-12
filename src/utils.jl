@@ -112,7 +112,7 @@ function appell_F1(a::Float64,
         y::Float64;
         tol = 1e-6)
     if abs(x) >= 1 || abs(y) >= 1
-        throw("need abs(x) < 1 and abs(y) < 1 for series to converge")
+        error("need abs(x) < 1 and abs(y) < 1 for series to converge")
     end
 
     F1 = 0.0

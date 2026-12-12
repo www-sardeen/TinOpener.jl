@@ -1,5 +1,0 @@
-# Kalman filtering
-
-FIXME
-
-

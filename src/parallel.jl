@@ -2,7 +2,8 @@
     mapply(fun, vars)
 
 Multidimensional apply: apply function `fun` to each combination
-of the variable values in `vars`, a `NamedTuple`.
+of the variable values in `vars`, a `NamedTuple`. A progress meter
+is displayed.
 
 ## Value
 
@@ -24,26 +25,11 @@ mapply(myfun, (var1 = 1:3, var2 = 1:10, var3 = 10:20))
 ```
 """
 function mapply(fun,
-                vars)
+        vars)
     grid = DataFrames.allcombinations(DataFrame; vars...)
     result = ProgressMeter.@showprogress pmap(x -> fun(x), eachrow(grid))
-    
+
     return (grid = grid, result = result)
 end
 
 
-# older version, not really needed anymore, retained for
-# archeological reasons
-#
-function mapply_OLD(fun,
-                vars)
-    grid = DataFrames.allcombinations(DataFrame; vars...)
-    
-    result = @sync @distributed (vcat) for r in eachrow(grid)
-        df = DataFrame(r)
-        df.result .= fun(r)
-        df
-    end
-
-    result
-end

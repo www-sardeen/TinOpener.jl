@@ -1,11 +1,10 @@
 # Kalman filtering
 
-
 ## Methods
 
 ```@docs
 forward!
-TinOpener.filter!
+filter!
 smooth!
 get_filtered_states
 get_filtered_variances

@@ -1,5 +1,0 @@
-# Binning and smoothing
-
-FIXME
-
-

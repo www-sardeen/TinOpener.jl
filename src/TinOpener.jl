@@ -79,6 +79,7 @@ export get_smoothed_states
 export get_smoothed_variances
 export kalman_recursion
 export kernel_gaussian
+export kiloformatter
 export logistic
 export logit
 export loglikelihood

@@ -184,3 +184,32 @@ function mutual_information(M; b = 2)
 end
 
 
+"""
+    kiloformatter(x::Int; sep = ',')
+
+Format an integer `x` as a string, placing a thousands-separator
+(by default, the comma) every 3 digits.
+"""
+function kiloformatter(x; sep = ',')
+    s = string(x) |> reverse
+
+    out = string("")
+
+    for i in 1:length(s)
+        out *= s[i]
+
+        if (i % 3 == 0)
+            out *= ","
+        end
+    end
+
+    out = reverse(out)
+
+    if (out[1] == ',')
+        return(out[2:end])
+    else
+        return(out)
+    end
+end
+
+

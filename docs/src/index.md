@@ -2,7 +2,7 @@
 
 ![](sardines.jpeg)
 
-TinOpener is the Swiss army knife of the [WWW-SArDEEn](https://evazehentner.wordpress.com/www-sardeen/) project at the University of Zurich.
+TinOpener is the Swiss army knife of the [WWW-SArDEEn](https://www.es.uzh.ch/en/Subsites/Projects/www-sardeen.html) project at the University of Zurich.
 
 Its main features at the moment include:
 

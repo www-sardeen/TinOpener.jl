@@ -1,6 +1,6 @@
 # This file is machine-generated - editing it directly is not advised
 
-julia_version = "1.12.5"
+julia_version = "1.12.6"
 manifest_format = "2.0"
 project_hash = "f6fa882704f67803e6c50d0b1239cdb600bba11c"
 
@@ -1772,7 +1772,7 @@ version = "2.8.0"
 deps = ["ADTypes", "Associations", "CategoricalArrays", "Crayons", "DataFrames", "DataStructures", "Dates", "Distributed", "Distributions", "FiniteDiff", "Integrals", "LinearAlgebra", "Optimization", "OptimizationOptimJL", "Pipe", "ProgressMeter", "SciMLBase", "SpecialFunctions", "Statistics", "TimeseriesSurrogates"]
 path = ".."
 uuid = "6fd7c553-ba03-4330-918c-b18410755bc0"
-version = "0.0.16"
+version = "0.0.18"
 
 [[deps.TranscodingStreams]]
 git-tree-sha1 = "0c45878dcfdcfa8480052b6ab162cdd138781742"

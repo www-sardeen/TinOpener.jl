@@ -1,4 +1,5 @@
 using Documenter, DocumenterInterLinks, TinOpener
+using DataStructures
 using Integrals
 
 links = InterLinks(

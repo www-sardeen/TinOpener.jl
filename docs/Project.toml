@@ -5,5 +5,5 @@ DocumenterInterLinks = "d12716ef-a0f6-4df4-a9f1-a5a34e75c656"
 Integrals = "de52edbc-65ea-441a-8357-d3a637375a31"
 TinOpener = "6fd7c553-ba03-4330-918c-b18410755bc0"
 
-[sources]
-TinOpener = {path = ".."}
+[compat]
+Documenter = "1.20"

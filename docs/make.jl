@@ -29,3 +29,7 @@ makedocs(sitename = "TinOpener.jl",
                  ],
          plugins = [links],
          remotes = nothing)
+
+deploydocs(
+    repo = "github.com/www-sardeen/TinOpener.jl.git",
+)
